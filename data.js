@@ -4,7 +4,7 @@ const getAllProducts = async () => {
     try {
         const res = await fetch("https://ilkinibadov.com/api/v1/products")
         const data = await res.json()
-        renderItems(data.products)
+        return data.products
     } catch (error) {
         console.error(error)
     }
@@ -35,3 +35,5 @@ const renderItems = (products) => {
     container.append(div)
   })
 }
+getAllProducts().then(data => renderItems(data))
+
